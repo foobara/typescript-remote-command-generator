@@ -11,6 +11,9 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     name: RSpec and Rubocop
+    strategy:
+      matrix:
+        ruby: [ '3.4', '4.0', '4.1' ]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v3
@@ -21,7 +24,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ env.ruby_version }}
+          ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: Run rspec
         run: bundle exec rspec
